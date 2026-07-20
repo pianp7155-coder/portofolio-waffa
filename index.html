@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waffa | Portofolio Neo-Brutalism</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@400;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lexend Mega', sans-serif;
+        }
+
+        :root {
+            --bg-color: #000000; /* Background hitam pekat */
+            --primary: #8A2BE2; /* Ungu terang */
+            --secondary: #FF003F; /* Merah kontras berani */
+            --accent: #ffffff; /* Putih untuk variasi kartu */
+            --dark: #000000;
+            --white: #ffffff;
+            --border-color: #ffffff; /* Border diubah jadi putih agar kontras dengan bg hitam */
+            
+            /* Shadow disesuaikan dengan warna putih agar terlihat di atas warna hitam */
+            --brutal-shadow: 8px 8px 0px #ffffff;
+            --brutal-shadow-sm: 4px 4px 0px #ffffff;
+            --brutal-shadow-dark: 8px 8px 0px #000000;
+            --brutal-shadow-sm-dark: 4px 4px 0px #000000;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--white);
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background: var(--bg-color);
+            border: 4px solid var(--border-color);
+            box-shadow: var(--brutal-shadow);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: var(--primary);
+            color: var(--white);
+            padding: 5px 15px;
+            border: 3px solid var(--border-color);
+            box-shadow: var(--brutal-shadow-sm);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            padding: 5px 10px;
+            border: 2px solid transparent;
+            transition: all 0.1s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--secondary);
+            border-color: var(--border-color);
+            transform: translate(-2px, -2px);
+            box-shadow: var(--brutal-shadow-sm);
+            color: var(--white);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            background: var(--primary);
+            border: 4px solid var(--border-color);
+            box-shadow: var(--brutal-shadow);
+            padding: 60px 40px;
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        #hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 4rem;
+            line-height: 1;
+            text-transform: uppercase;
+            -webkit-text-stroke: 2px var(--dark);
+            color: var(--secondary);
+            paint-order: stroke fill;
+            text-shadow: 4px 4px 0px var(--white);
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: var(--bg-color);
+            color: var(--white);
+            padding: 10px;
+            border: 3px solid var(--border-color);
+            box-shadow: var(--brutal-shadow-sm);
+            display: inline-block;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            background: var(--secondary);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 15px 30px;
+            border: 4px solid var(--border-color);
+            box-shadow: var(--brutal-shadow);
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.1s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* --- SECTION LAYOUT --- */
+        section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            background: var(--secondary);
+            color: var(--white);
+            display: inline-block;
+            padding: 10px 20px;
+            transform: rotate(-1deg);
+            border: 3px solid var(--border-color);
+            box-shadow: var(--brutal-shadow-sm);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-box {
+            background: var(--primary);
+            border: 4px solid var(--border-color);
+            box-shadow: var(--brutal-shadow);
+            padding: 40px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--white);
+        }
+
+        /* --- SKILLS SECTION --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--white);
+            color: var(--dark);
+            border: 4px solid var(--border-color);
+            box-shadow: var(--brutal-shadow);
+            padding: 20px;
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--white);
+            color: var(--dark);
+            border: 4px solid var(--border-color);
+            box-shadow: var(--brutal-shadow);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .project-tag {
+            background: var(--primary);
+            color: var(--white);
+            border: 2px solid var(--dark);
+            padding: 3px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            align-self: flex-start;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-wrapper {
+            background: var(--secondary);
+            border: 4px solid var(--border-color);
+            box-shadow: var(--brutal-shadow);
+            padding: 40px;
+            color: var(--white);
+        }
+
+        .contact-wrapper h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: var(--white);
+            background: var(--primary);
+            display: inline-block;
+            padding: 5px 10px;
+            border: 3px solid var(--border-color);
+            box-shadow: var(--brutal-shadow-sm);
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-btn {
+            background: var(--white);
+            color: var(--dark);
+            padding: 12px 24px;
+            border: 3px solid var(--border-color);
+            box-shadow: var(--brutal-shadow-sm);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 4px solid var(--border-color);
+            margin-top: 80px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- RESPONSIVE LAYOUT (HP) --- */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">WAFFA.</div>
+        <div class="nav-links">
+            <a href="#about">Tentang</a>
+            <a href="#skills">Skill</a>
+            <a href="#projects">Proyek</a>
+            <a href="#contact">Kontak</a>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <h1>Halo, Saya Waffa!</h1>
+        <p>Seorang Kreator Digital & Developer yang menyukai desain berani.</p>
+        <a href="#projects" class="btn js-brutal-btn">Lihat Karya Saya ↓</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Tentang Saya</h2>
+        <div class="about-box">
+            <p>Saya adalah seorang developer yang berfokus pada pembuatan pengalaman digital yang unik, fungsional, dan anti-mainstream. Menolak desain kaku dan membosankan, saya lebih memilih mengeksplorasi gaya visual yang berani seperti Neo-Brutalism untuk menonjolkan karakter kuat di setiap proyek.</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Keahlian</h2>
+        <div class="skills-grid">
+            <div class="skill-card js-card">HTML & CSS</div>
+            <div class="skill-card js-card">JavaScript</div>
+            <div class="skill-card js-card">UI/UX Desain</div>
+            <div class="skill-card js-card">Responsive Web</div>
+            <div class="skill-card js-card">Git / GitHub</div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Proyek Pilihan</h2>
+        <div class="projects-grid">
+            <div class="project-card js-card">
+                <span class="project-tag">Web App</span>
+                <h3>E-Commerce Brutal</h3>
+                <p>Platform belanja online dengan antarmuka radikal dan performa super cepat.</p>
+                <a href="#" class="btn contact-btn js-brutal-btn" style="padding: 8px 16px; font-size: 0.9rem; margin-top: auto;">Detail</a>
+            </div>
+            <div class="project-card js-card">
+                <span class="project-tag">Desain</span>
+                <h3>Dashboard Finansial</h3>
+                <p>Eksperimen UI dashboard keuangan dengan visual kontras tinggi untuk memudahkan membaca data.</p>
+                <a href="#" class="btn contact-btn js-brutal-btn" style="padding: 8px 16px; font-size: 0.9rem; margin-top: auto;">Detail</a>
+            </div>
+            <div class="project-card js-card">
+                <span class="project-tag">JavaScript</span>
+                <h3>Game Web Retro</h3>
+                <p>Game arcade klasik berbasis web yang dikembangkan menggunakan JavaScript murni.</p>
+                <a href="#" class="btn contact-btn js-brutal-btn" style="padding: 8px 16px; font-size: 0.9rem; margin-top: auto;">Detail</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Mari Terkoneksi</h2>
+        <div class="contact-wrapper">
+            <h3>Kirim Pesan Obrolan!</h3>
+            <p>Punya ide proyek seru atau sekadar ingin menyapa? Hubungi saya lewat platform di bawah ini:</p>
+            <div class="contact-links">
+                <a href="mailto:waffa@example.com" class="contact-btn js-brutal-btn">Email Saya</a>
+                <a href="https://github.com" target="_blank" class="contact-btn js-brutal-btn">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" class="contact-btn js-brutal-btn">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Waffa. Dibuat dengan gaya tebal & berani.</p>
+    </footer>
+
+    <script>
+        // Efek Interaksi Tombol Neo-Brutalism (Ditekan masuk ke arah shadow putih)
+        const brutalButtons = document.querySelectorAll('.js-brutal-btn');
+        
+        brutalButtons.forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'translate(4px, 4px)';
+                btn.style.boxShadow = '2px 2px 0px #ffffff';
+            });
+            
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'translate(0px, 0px)';
+                btn.style.boxShadow = '8px 8px 0px #ffffff';
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0px, 0px)';
+                btn.style.boxShadow = '8px 8px 0px #ffffff';
+            });
+        });
+
+        // Efek Hover Kartu (Kartu sedikit bergeser ke kiri-atas, shadow melebar)
+        const cards = document.querySelectorAll('.js-card');
+        
+        cards.forEach(card => {
+            card.style.transition = 'transform 0.15s ease, box-shadow 0.15s ease';
+            
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translate(-4px, -4px)';
+                card.style.boxShadow = '12px 12px 0px #ffffff';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translate(0px, 0px)';
+                card.style.boxShadow = '8px 8px 0px #ffffff';
+            });
+        });
+    </script>
+</body>
+                                                  </html>
